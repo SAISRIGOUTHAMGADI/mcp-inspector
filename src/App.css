@@ -1,0 +1,286 @@
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+/* ---------- header ---------- */
+.app-header h1 {
+  font-size: 26px;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  color: var(--text-dim);
+  max-width: 70ch;
+  line-height: 1.5;
+  margin: 8px 0 18px;
+}
+
+.connect-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.target-input {
+  flex: 1;
+  min-width: 260px;
+  font-family: var(--mono);
+}
+
+.chip {
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 10px;
+}
+.chip:hover {
+  color: var(--text-h);
+  border-color: var(--accent);
+}
+
+.connect-btn {
+  background: var(--accent);
+  color: #0d1117;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-weight: 600;
+}
+.connect-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.badge {
+  color: var(--ok);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+/* ---------- columns ---------- */
+.columns {
+  display: grid;
+  grid-template-columns: 260px 1fr 1fr;
+  gap: 16px;
+  margin-top: 22px;
+  align-items: start;
+}
+
+.col {
+  background: var(--bg-elev);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  min-height: 220px;
+  overflow: hidden;
+}
+
+.col-title {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  padding: 14px 16px 6px;
+}
+
+/* ---------- tool list ---------- */
+.tool-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+}
+
+.tool-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 9px 11px;
+  color: var(--text);
+}
+.tool-item:hover {
+  background: var(--bg-input);
+}
+.tool-item.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+}
+.tool-name {
+  font-family: var(--mono);
+  color: var(--text-h);
+  font-size: 14px;
+}
+.tool-desc {
+  font-size: 12px;
+  color: var(--text-dim);
+  line-height: 1.35;
+}
+
+/* ---------- tool form ---------- */
+.tool-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+}
+.tool-form-head h2 {
+  font-family: var(--mono);
+  font-size: 17px;
+}
+.tool-form-head .muted {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-h);
+}
+.req {
+  color: var(--err);
+}
+.field-type {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+.field-desc {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+.field input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  align-self: flex-start;
+}
+
+.invoke-btn {
+  align-self: flex-start;
+  background: var(--accent);
+  color: #0d1117;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 18px;
+  font-weight: 600;
+}
+.invoke-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.form-error {
+  color: var(--err);
+  background: rgba(248, 81, 73, 0.1);
+  border: 1px solid rgba(248, 81, 73, 0.35);
+  border-radius: 6px;
+  padding: 8px 11px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* ---------- result / stream ---------- */
+.result-panel {
+  padding: 16px;
+}
+.result-panel h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.timeline {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.timeline li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.tl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex: none;
+}
+.tl-result .tl-dot,
+.tl-done .tl-dot {
+  background: var(--ok);
+}
+.tl-error .tl-dot {
+  background: var(--err);
+}
+.pending .tl-dot {
+  background: var(--text-dim);
+  animation: pulse 1s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+.latency {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ok);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+.latency.err {
+  color: var(--err);
+}
+
+.content-block {
+  background: var(--bg-input);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 10px 0 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text-h);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}
