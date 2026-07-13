@@ -1,5 +1,7 @@
 # MCP Inspector
 
+**▶ Live demo: https://mcp-inspector-656637324515.us-central1.run.app** — click *Connect* (target is `demo`), pick a tool, invoke it.
+
 A web tool for inspecting **Model Context Protocol (MCP)** servers. Connect to any MCP
 server, browse the tools it exposes, and invoke them through a form that is generated
 automatically from each tool's JSON Schema — with the full call lifecycle and per-call
